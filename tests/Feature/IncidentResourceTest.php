@@ -57,7 +57,7 @@ it('walks a serious incident through assessment, notices and closing', function 
         ->assertActionHidden('close')
         ->assertActionHidden('notifyCai')
         ->callAction('assess', ['risk' => 'serious', 'sensitivity' => 'Financial information', 'likelihood' => 'Indexed by search engines'])
-        ->assertHasNoActionErrors();
+        ->assertHasNoFormErrors();
 
     Livewire::test(ViewIncident::class, ['record' => $incident->getKey()])
         ->callAction('notifyCai', ['reference' => 'CAI-42', 'at' => now()->toDateTimeString()]);
